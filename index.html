@@ -8,11 +8,11 @@
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
 :root{
-  --cream:#fdf0dc;--cream2:#f0e0c0;--cream3:#e2cfa0;
+  --cream:#fdf0dc;--cream2:#f0e0c0;
   --gold:#d4a040;--gold2:#f0c860;--gold3:#7a5818;
-  --goldf:rgba(212,160,64,0.14);
   --ink:#14100a;--rose:#c05050;
   --sp1:#4a2e06;--sp2:#b07818;--sp3:#f0d060;
+  --mist:rgba(253,240,220,0.055);
   --pw:290px;--ph:400px;
 }
 html,body{height:100%;overflow-x:hidden;}
@@ -23,13 +23,8 @@ body{
     radial-gradient(ellipse 70% 90% at 90% 90%,#100608 44,transparent 65%),
     radial-gradient(ellipse 55% 55% at 55% 45%,#0c0a0855,transparent 70%);
   background-color:#070503;
-  font-family:'Outfit',sans-serif;
-  color:var(--cream);
-  min-height:100vh;
-  cursor:default;
+  font-family:'Outfit',sans-serif;color:var(--cream);min-height:100vh;cursor:default;
 }
-
-/* grain */
 body::after{
   content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='250' height='250' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
@@ -40,9 +35,9 @@ canvas#pc{position:fixed;inset:0;z-index:0;pointer-events:none;}
 
 /* ═══ HEADER ═══ */
 header{
-  padding:16px 32px;display:flex;align-items:center;justify-content:space-between;
+  padding:15px 32px;display:flex;align-items:center;justify-content:space-between;
   border-bottom:1px solid rgba(212,160,64,0.1);
-  background:rgba(7,5,3,0.72);backdrop-filter:blur(22px);
+  background:rgba(7,5,3,0.75);backdrop-filter:blur(22px);
   position:sticky;top:0;z-index:200;
 }
 .hl{display:flex;align-items:center;gap:12px;}
@@ -74,18 +69,15 @@ main{flex:1;padding:36px 16px 80px;display:flex;flex-direction:column;align-item
 }
 .sh p{font-size:.82rem;color:rgba(253,240,220,.38);margin-top:10px;letter-spacing:.04em;line-height:1.75;}
 .gdiv{width:80px;height:1.5px;background:linear-gradient(to right,transparent,var(--gold),transparent);margin:14px auto 0;}
-
-/* fields */
 .fgroup{display:flex;flex-direction:column;gap:13px;margin:26px 0;}
 .f{display:flex;flex-direction:column;gap:5px;}
 .f label{font-size:.67rem;text-transform:uppercase;letter-spacing:.14em;color:var(--gold);opacity:.88;}
 .f input{
   background:rgba(253,240,220,.04);border:1px solid rgba(212,160,64,.17);
-  border-radius:10px;padding:13px 16px;
-  color:var(--cream);font-family:'Outfit',sans-serif;font-size:.94rem;
-  outline:none;transition:all .25s;width:100%;
+  border-radius:10px;padding:13px 16px;color:var(--cream);
+  font-family:'Outfit',sans-serif;font-size:.94rem;outline:none;transition:all .25s;width:100%;
 }
-.f input:focus{border-color:var(--gold);background:rgba(212,160,64,.07);box-shadow:0 0 0 3px rgba(212,160,64,.1),0 4px 18px rgba(212,160,64,.07);}
+.f input:focus{border-color:var(--gold);background:rgba(212,160,64,.07);box-shadow:0 0 0 3px rgba(212,160,64,.1);}
 .f input::placeholder{color:rgba(253,240,220,.2);}
 
 /* upload zone */
@@ -93,85 +85,57 @@ main{flex:1;padding:36px 16px 80px;display:flex;flex-direction:column;align-item
   border:2px dashed rgba(212,160,64,.28);border-radius:20px;
   padding:44px 26px;text-align:center;cursor:pointer;
   transition:all .35s cubic-bezier(.22,1,.36,1);
-  background:rgba(253,240,220,.025);position:relative;overflow:hidden;
-  margin-bottom:18px;
+  background:rgba(253,240,220,.025);position:relative;overflow:hidden;margin-bottom:18px;
 }
-.uz::before{
-  content:'';position:absolute;inset:0;
-  background:radial-gradient(ellipse at 50% -10%,rgba(212,160,64,.1),transparent 65%);
-  opacity:0;transition:opacity .35s;
-}
+.uz::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% -10%,rgba(212,160,64,.1),transparent 65%);opacity:0;transition:opacity .35s;}
 .uz:hover::before,.uz.dov::before{opacity:1;}
-.uz:hover,.uz.dov{
-  border-color:var(--gold);transform:translateY(-4px);
-  box-shadow:0 20px 60px rgba(212,160,64,.14),inset 0 1px 0 rgba(212,160,64,.1);
-}
+.uz:hover,.uz.dov{border-color:var(--gold);transform:translateY(-4px);box-shadow:0 20px 60px rgba(212,160,64,.14);}
 .uzi{font-size:3rem;margin-bottom:14px;display:block;animation:floatBob 3.5s ease-in-out infinite;}
 @keyframes floatBob{0%,100%{transform:translateY(0) rotate(-3deg);}50%{transform:translateY(-10px) rotate(3deg);}}
 .uz h3{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;color:var(--gold2);margin-bottom:6px;}
 .uz p{color:rgba(253,240,220,.38);font-size:.79rem;line-height:1.8;margin-bottom:16px;}
 #fi,#ami{display:none;}
 .prow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px;}
-.ptm{
-  width:64px;height:64px;border-radius:9px;object-fit:cover;
-  border:2px solid rgba(212,160,64,.32);
-  animation:popIn .35s cubic-bezier(.22,1,.36,1) both;
-}
+.ptm{width:64px;height:64px;border-radius:9px;object-fit:cover;border:2px solid rgba(212,160,64,.32);animation:popIn .35s cubic-bezier(.22,1,.36,1) both;}
 @keyframes popIn{from{opacity:0;transform:scale(.6) rotate(-8deg);}to{opacity:1;transform:scale(1) rotate(0);}}
 .pcnt{margin-top:9px;font-size:.79rem;color:var(--gold);text-align:center;font-weight:500;}
-
-/* btn gold */
 .btng{
   width:100%;padding:15px;border:none;border-radius:12px;
   background:linear-gradient(135deg,var(--gold3) 0%,var(--gold) 50%,var(--gold2) 100%);
   color:var(--ink);font-family:'Outfit',sans-serif;font-weight:600;
   font-size:.91rem;letter-spacing:.06em;text-transform:uppercase;
-  cursor:pointer;transition:all .28s;
-  box-shadow:0 4px 24px rgba(212,160,64,.35);position:relative;overflow:hidden;
+  cursor:pointer;transition:all .28s;box-shadow:0 4px 24px rgba(212,160,64,.35);
+  position:relative;overflow:hidden;
 }
-.btng::after{
-  content:'';position:absolute;inset:0;
-  background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.22) 50%,transparent 65%);
-  transform:translateX(-120%);transition:transform .6s;
-}
+.btng::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.22) 50%,transparent 65%);transform:translateX(-120%);transition:transform .6s;}
 .btng:hover::after{transform:translateX(120%);}
 .btng:hover{transform:translateY(-2px);box-shadow:0 10px 36px rgba(212,160,64,.52);}
 .btng:active{transform:translateY(0);}
 .btng:disabled{opacity:.33;cursor:not-allowed;transform:none;}
 
 /* ═══ BOOK VIEW ═══ */
-#bookView{display:none;width:100%;max-width:820px;}
+#bookView{display:none;width:100%;max-width:860px;}
 .bkh{text-align:center;margin-bottom:28px;animation:riseIn .6s cubic-bezier(.22,1,.36,1) both;}
 .bkauthor{
   font-family:'Cormorant Garamond',serif;font-size:2.7rem;font-style:italic;font-weight:300;
   background:linear-gradient(135deg,var(--cream),var(--gold2));
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-  line-height:1.05;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.05;
 }
 .bktitle{font-size:.76rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);opacity:.82;margin-top:5px;}
 .bkline{width:100px;height:1px;background:linear-gradient(to right,transparent,var(--gold),transparent);margin:12px auto 0;}
 
 /* ═══ BOOK STAGE ═══ */
 .book-wrap{display:flex;justify-content:center;align-items:center;margin-bottom:32px;position:relative;}
-
-/* ambient shadow on ground */
 .book-wrap::after{
-  content:'';position:absolute;bottom:-32px;left:50%;
-  transform:translateX(-50%);
+  content:'';position:absolute;bottom:-32px;left:50%;transform:translateX(-50%);
   width:380px;height:48px;
   background:radial-gradient(ellipse,rgba(0,0,0,.7) 0%,transparent 70%);
-  border-radius:50%;pointer-events:none;
-  animation:shPulse 5s ease-in-out infinite;
+  border-radius:50%;pointer-events:none;animation:shPulse 5s ease-in-out infinite;
 }
 @keyframes shPulse{0%,100%{opacity:.75;width:380px;}50%{opacity:.5;width:340px;}}
-
-/* Book 3D container */
 .book{
-  position:relative;
-  width:calc(var(--pw)*2 + 18px);
-  height:var(--ph);
-  transform-style:preserve-3d;
-  perspective:2200px;
+  position:relative;width:calc(var(--pw)*2 + 18px);height:var(--ph);
+  transform-style:preserve-3d;perspective:2200px;
   animation:bookHover 6s ease-in-out infinite;
   filter:drop-shadow(0 30px 60px rgba(0,0,0,.8));
 }
@@ -179,47 +143,28 @@ main{flex:1;padding:36px 16px 80px;display:flex;flex-direction:column;align-item
   0%,100%{transform:rotateX(4deg) rotateY(-3deg) translateY(0);}
   50%{transform:rotateX(2deg) rotateY(2deg) translateY(-6px);}
 }
-
-/* LEFT PAGE (static, shows prev) */
 .pl{
-  position:absolute;left:0;top:0;
-  width:var(--pw);height:var(--ph);
+  position:absolute;left:0;top:0;width:var(--pw);height:var(--ph);
   background:linear-gradient(108deg,#d8c89a,var(--cream2) 40%,var(--cream));
-  border-radius:16px 0 0 16px;
-  overflow:hidden;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:18px;
-  box-shadow:
-    inset -16px 0 32px rgba(0,0,0,.1),
-    inset 1px 0 0 rgba(255,255,255,.55),
-    -8px 8px 40px rgba(0,0,0,.45);
+  border-radius:16px 0 0 16px;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;
+  box-shadow:inset -16px 0 32px rgba(0,0,0,.1),inset 1px 0 0 rgba(255,255,255,.55),-8px 8px 40px rgba(0,0,0,.45);
 }
-
-/* SPINE */
 .spine{
-  position:absolute;left:var(--pw);top:0;
-  width:18px;height:var(--ph);
+  position:absolute;left:var(--pw);top:0;width:18px;height:var(--ph);
   background:linear-gradient(to right,var(--sp1) 0%,var(--sp2) 30%,var(--sp3) 50%,var(--sp2) 70%,var(--sp1) 100%);
-  z-index:10;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
   box-shadow:0 0 20px rgba(212,160,64,.5),inset 0 0 8px rgba(0,0,0,.3);
 }
 .sdot{width:6px;height:6px;border-radius:50%;background:radial-gradient(circle,var(--sp3),var(--sp1));box-shadow:0 0 6px rgba(212,160,64,.6);}
-
-/* RIGHT PAGE WRAPPER — the element that rotates */
 .prw{
-  position:absolute;
-  left:calc(var(--pw) + 18px);top:0;
+  position:absolute;left:calc(var(--pw) + 18px);top:0;
   width:var(--pw);height:var(--ph);
-  transform-origin:left center;
-  transform-style:preserve-3d;
+  transform-origin:left center;transform-style:preserve-3d;
 }
-
-/* front & back faces */
 .pfront,.pback{
   position:absolute;inset:0;
-  backface-visibility:hidden;
-  -webkit-backface-visibility:hidden;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
   border-radius:0 16px 16px 0;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   padding:18px;overflow:hidden;
@@ -228,109 +173,68 @@ main{flex:1;padding:36px 16px 80px;display:flex;flex-direction:column;align-item
   background:linear-gradient(108deg,var(--cream),#faf4e6,var(--cream));
   box-shadow:inset 10px 0 22px rgba(0,0,0,.055),8px 8px 50px rgba(0,0,0,.45),inset -1px 0 0 rgba(255,255,255,.7);
 }
-.pback{
-  background:linear-gradient(72deg,var(--cream),#faf4e6);
-  transform:rotateY(180deg);
-  box-shadow:inset -10px 0 22px rgba(0,0,0,.07);
-}
-
-/* page image */
-.pimg{
-  width:100%;max-height:calc(var(--ph) - 72px);
-  object-fit:contain;border-radius:6px;display:block;
-  box-shadow:0 2px 14px rgba(0,0,0,.13);background:#fff;
-}
-.pblank{
-  font-family:'Cormorant Garamond',serif;
-  font-size:2.5rem;font-style:italic;color:rgba(20,16,10,.1);
-  user-select:none;text-align:center;
-}
-
-/* decoration */
-.pcorner{
-  position:absolute;top:10px;
-  font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;
-  color:rgba(20,16,10,.28);font-family:'Cormorant Garamond',serif;font-style:italic;
-}
-.pcorner.l{left:13px;} .pcorner.r{right:13px;}
-.pnum{
-  position:absolute;bottom:10px;
-  font-family:'Cormorant Garamond',serif;font-style:italic;
-  font-size:.72rem;color:rgba(20,16,10,.28);
-}
-.pnum.l{left:13px;} .pnum.r{right:13px;}
+.pback{background:linear-gradient(72deg,var(--cream),#faf4e6);transform:rotateY(180deg);box-shadow:inset -10px 0 22px rgba(0,0,0,.07);}
+.pimg{width:100%;max-height:calc(var(--ph) - 72px);object-fit:contain;border-radius:6px;display:block;box-shadow:0 2px 14px rgba(0,0,0,.13);background:#fff;}
+.pblank{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-style:italic;color:rgba(20,16,10,.1);user-select:none;text-align:center;}
+.pcorner{position:absolute;top:10px;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(20,16,10,.28);font-family:'Cormorant Garamond',serif;font-style:italic;}
+.pcorner.l{left:13px;}.pcorner.r{right:13px;}
+.pnum{position:absolute;bottom:10px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.72rem;color:rgba(20,16,10,.28);}
+.pnum.l{left:13px;}.pnum.r{right:13px;}
 .prule{position:absolute;bottom:30px;left:11px;right:11px;height:1px;background:rgba(20,16,10,.07);}
 .prule2{position:absolute;bottom:38px;left:11px;right:11px;height:1px;background:rgba(20,16,10,.045);}
-
-/* corner curl */
 .curl{
-  position:absolute;bottom:0;right:0;
-  width:0;height:0;border-style:solid;
-  border-width:0 0 30px 30px;
-  border-color:transparent transparent rgba(212,160,64,.22) transparent;
+  position:absolute;bottom:0;right:0;width:0;height:0;border-style:solid;
+  border-width:0 0 30px 30px;border-color:transparent transparent rgba(212,160,64,.22) transparent;
   transition:border-width .3s,filter .3s;cursor:pointer;
   filter:drop-shadow(0 -2px 4px rgba(212,160,64,.1));
 }
 .pfront:hover .curl{border-width:0 0 44px 44px;filter:drop-shadow(0 -3px 8px rgba(212,160,64,.3));}
+.pshine{position:absolute;inset:0;border-radius:0 16px 16px 0;background:linear-gradient(135deg,rgba(255,255,255,.08) 0%,transparent 40%,rgba(255,255,255,.04) 100%);pointer-events:none;}
 
-/* page shine overlay (on front only) */
-.pshine{
-  position:absolute;inset:0;border-radius:0 16px 16px 0;
-  background:linear-gradient(135deg,rgba(255,255,255,.08) 0%,transparent 40%,rgba(255,255,255,.04) 100%);
-  pointer-events:none;
-}
-
-/* ═══ FLIP ANIMATIONS ═══ */
-/* FORWARD: right page flips away left (like turning a page forward) */
+/* flip animations */
 .prw.flip-fwd{animation:flipFwd .75s cubic-bezier(.4,0,.2,1) forwards;}
-@keyframes flipFwd{
-  0%  {transform:rotateY(0deg);}
-  /* first half: page closes toward spine (rotates negative Y) */
-  49% {transform:rotateY(-90deg);z-index:20;}
-  50% {transform:rotateY(-90deg);z-index:20;}
-  100%{transform:rotateY(0deg);z-index:1;}
-}
-
-/* BACKWARD: right page flips back right */
+@keyframes flipFwd{0%{transform:rotateY(0deg);}49%{transform:rotateY(-90deg);z-index:20;}50%{transform:rotateY(-90deg);z-index:20;}100%{transform:rotateY(0deg);z-index:1;}}
 .prw.flip-bwd{animation:flipBwd .75s cubic-bezier(.4,0,.2,1) forwards;}
-@keyframes flipBwd{
-  0%  {transform:rotateY(0deg);}
-  49% {transform:rotateY(90deg);z-index:20;}
-  50% {transform:rotateY(90deg);z-index:20;}
-  100%{transform:rotateY(0deg);z-index:1;}
-}
+@keyframes flipBwd{0%{transform:rotateY(0deg);}49%{transform:rotateY(90deg);z-index:20;}50%{transform:rotateY(90deg);z-index:20;}100%{transform:rotateY(0deg);z-index:1;}}
 
-/* page badge */
-.pgbadge{
-  position:absolute;top:-16px;left:50%;transform:translateX(-50%);
-  background:linear-gradient(135deg,var(--gold3),var(--gold));
-  color:var(--ink);font-size:.64rem;font-weight:600;letter-spacing:.08em;
-  padding:3px 12px;border-radius:20px;
-  box-shadow:0 2px 12px rgba(212,160,64,.45);
-  white-space:nowrap;transition:opacity .3s;
-}
+.pgbadge{position:absolute;top:-16px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--gold3),var(--gold));color:var(--ink);font-size:.64rem;font-weight:600;letter-spacing:.08em;padding:3px 12px;border-radius:20px;box-shadow:0 2px 12px rgba(212,160,64,.45);white-space:nowrap;}
 
 /* ═══ NAV ═══ */
 .navrow{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:20px;}
 .nbtn{
-  width:52px;height:52px;background:rgba(253,240,220,.055);
+  width:52px;height:52px;background:var(--mist);
   border:1px solid rgba(212,160,64,.2);border-radius:50%;
   color:var(--gold2);font-size:1.2rem;cursor:pointer;
   display:flex;align-items:center;justify-content:center;
   transition:all .22s;backdrop-filter:blur(10px);position:relative;overflow:hidden;
 }
-.nbtn::before{
-  content:'';position:absolute;inset:0;border-radius:50%;
-  background:radial-gradient(circle,rgba(212,160,64,.22),transparent 70%);
-  opacity:0;transition:opacity .2s;
-}
+.nbtn::before{content:'';position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(212,160,64,.22),transparent 70%);opacity:0;transition:opacity .2s;}
 .nbtn:hover:not(:disabled)::before{opacity:1;}
 .nbtn:hover:not(:disabled){border-color:var(--gold);transform:scale(1.12);box-shadow:0 0 0 3px rgba(212,160,64,.14),0 6px 24px rgba(212,160,64,.22);}
 .nbtn:disabled{opacity:.18;cursor:not-allowed;}
 .pgctr{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.98rem;color:var(--gold2);min-width:78px;text-align:center;opacity:.85;}
-
 .khint{font-size:.66rem;color:rgba(253,240,220,.22);text-align:center;margin-bottom:22px;letter-spacing:.06em;}
 .kbd{display:inline-block;padding:1px 6px;background:rgba(253,240,220,.07);border:1px solid rgba(253,240,220,.13);border-radius:4px;font-size:.63rem;margin:0 2px;}
+
+/* ═══ PAGE ACTION BAR (Download current + Share) ═══ */
+.page-actions{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  margin-bottom:26px;flex-wrap:wrap;
+}
+.pabtn{
+  display:flex;align-items:center;gap:7px;
+  padding:9px 20px;border-radius:30px;
+  border:1px solid rgba(212,160,64,.28);background:rgba(212,160,64,.07);
+  color:var(--gold2);font-family:'Outfit',sans-serif;font-size:.8rem;
+  letter-spacing:.05em;cursor:pointer;transition:all .22s;
+  backdrop-filter:blur(8px);
+}
+.pabtn:hover{background:rgba(212,160,64,.16);border-color:var(--gold);transform:translateY(-2px);box-shadow:0 6px 20px rgba(212,160,64,.2);}
+.pabtn svg{width:15px;height:15px;flex-shrink:0;}
+.pabtn.share-btn{border-color:rgba(130,180,255,.3);background:rgba(100,160,255,.07);color:#a8d4ff;}
+.pabtn.share-btn:hover{background:rgba(100,160,255,.15);border-color:rgba(130,180,255,.6);box-shadow:0 6px 20px rgba(100,160,255,.18);}
+.pabtn.zip-btn{border-color:rgba(160,212,130,.3);background:rgba(120,200,100,.07);color:#b8f0a0;}
+.pabtn.zip-btn:hover{background:rgba(120,200,100,.15);border-color:rgba(160,212,130,.6);box-shadow:0 6px 20px rgba(120,200,100,.18);}
 
 /* ═══ THUMBS ═══ */
 .tw{width:100%;}
@@ -343,16 +247,75 @@ main{flex:1;padding:36px 16px 80px;display:flex;flex-direction:column;align-item
 .tnum{position:absolute;bottom:4px;left:0;right:0;text-align:center;font-size:.57rem;color:rgba(253,240,220,.75);font-family:'Cormorant Garamond',serif;pointer-events:none;text-shadow:0 1px 4px rgba(0,0,0,.6);}
 .dx{position:absolute;top:-5px;right:-5px;width:18px;height:18px;background:var(--rose);border-radius:50%;border:2px solid #070503;display:flex;align-items:center;justify-content:center;font-size:.57rem;color:#fff;cursor:pointer;opacity:0;transition:opacity .2s;z-index:5;}
 .ti:hover .dx{opacity:1;}
+/* download icon on thumb hover */
+.tdl{position:absolute;bottom:-5px;left:-5px;width:18px;height:18px;background:var(--gold3);border-radius:50%;border:2px solid #070503;display:flex;align-items:center;justify-content:center;font-size:.6rem;color:var(--gold2);cursor:pointer;opacity:0;transition:opacity .2s;z-index:5;}
+.ti:hover .tdl{opacity:1;}
 .tadd{width:68px;height:68px;border-radius:10px;border:2px dashed rgba(212,160,64,.26);background:rgba(253,240,220,.025);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;gap:2px;transition:all .22s;color:rgba(212,160,64,.42);font-size:1.3rem;}
 .tadd:hover{border-color:var(--gold);color:var(--gold);background:rgba(212,160,64,.07);transform:scale(1.06);}
 .tadd small{font-size:.56rem;letter-spacing:.05em;display:block;}
-
-/* action row */
 .arow{display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap;}
 .btsm{padding:9px 22px;border-radius:30px;border:1px solid rgba(212,160,64,.23);background:transparent;color:var(--gold2);font-family:'Outfit',sans-serif;font-size:.77rem;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:all .22s;}
 .btsm:hover{background:rgba(212,160,64,.1);border-color:var(--gold);}
 .btsm.d{border-color:rgba(192,80,80,.32);color:var(--rose);}
 .btsm.d:hover{background:rgba(192,80,80,.1);border-color:var(--rose);}
+
+/* ═══ SHARE MODAL ═══ */
+.modal-overlay{
+  display:none;position:fixed;inset:0;z-index:500;
+  background:rgba(0,0,0,.75);backdrop-filter:blur(12px);
+  align-items:center;justify-content:center;padding:20px;
+}
+.modal-overlay.open{display:flex;animation:fadeOverlay .3s ease both;}
+@keyframes fadeOverlay{from{opacity:0;}to{opacity:1;}}
+.modal{
+  background:linear-gradient(145deg,#12100c,#1a1510);
+  border:1px solid rgba(212,160,64,.2);border-radius:24px;
+  padding:36px 32px;width:100%;max-width:500px;
+  box-shadow:0 40px 100px rgba(0,0,0,.8),0 0 0 1px rgba(212,160,64,.05);
+  animation:modalIn .4s cubic-bezier(.22,1,.36,1) both;
+  position:relative;overflow:hidden;
+}
+.modal::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:radial-gradient(circle,rgba(212,160,64,.08),transparent 70%);border-radius:50%;}
+@keyframes modalIn{from{opacity:0;transform:translateY(24px) scale(.97);}to{opacity:1;transform:translateY(0) scale(1);}}
+.modal-close{
+  position:absolute;top:16px;right:18px;background:rgba(253,240,220,.06);
+  border:1px solid rgba(253,240,220,.1);border-radius:50%;
+  width:30px;height:30px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;color:rgba(253,240,220,.5);font-size:.85rem;transition:all .2s;
+}
+.modal-close:hover{background:rgba(192,80,80,.2);border-color:var(--rose);color:var(--rose);}
+.modal h3{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-style:italic;font-weight:400;color:var(--gold2);margin-bottom:6px;}
+.modal p{font-size:.8rem;color:rgba(253,240,220,.45);line-height:1.75;margin-bottom:22px;}
+.modal-divider{height:1px;background:linear-gradient(to right,transparent,rgba(212,160,64,.2),transparent);margin:18px 0;}
+
+/* Share options */
+.share-options{display:flex;flex-direction:column;gap:12px;}
+.share-opt{
+  display:flex;align-items:center;gap:14px;padding:14px 18px;
+  border-radius:14px;border:1px solid rgba(253,240,220,.08);
+  background:rgba(253,240,220,.03);cursor:pointer;
+  transition:all .25s;
+}
+.share-opt:hover{background:rgba(253,240,220,.07);border-color:rgba(212,160,64,.25);transform:translateX(4px);}
+.share-icon{
+  width:42px;height:42px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;
+}
+.share-icon.dl-all{background:linear-gradient(135deg,#1a4020,#2a7040);}
+.share-icon.dl-html{background:linear-gradient(135deg,#1a2840,#2a5080);}
+.share-icon.dl-img{background:linear-gradient(135deg,#3a2010,#8a5020);}
+.share-icon.copy-link{background:linear-gradient(135deg,#2a1a40,#6030a0);}
+.share-opt-text h4{font-size:.88rem;font-weight:500;color:var(--cream);margin-bottom:2px;}
+.share-opt-text p{font-size:.72rem;color:rgba(253,240,220,.4);line-height:1.4;}
+.share-opt-arrow{margin-left:auto;color:rgba(253,240,220,.2);font-size:.9rem;transition:transform .2s;}
+.share-opt:hover .share-opt-arrow{transform:translateX(3px);color:var(--gold);}
+
+/* progress bar for zip */
+.progress-wrap{display:none;margin-top:14px;}
+.progress-wrap.show{display:block;}
+.progress-bar-outer{background:rgba(253,240,220,.08);border-radius:20px;height:6px;overflow:hidden;}
+.progress-bar-inner{height:100%;background:linear-gradient(to right,var(--gold3),var(--gold2));border-radius:20px;width:0%;transition:width .3s;}
+.progress-label{font-size:.72rem;color:rgba(253,240,220,.4);margin-top:6px;text-align:center;}
 
 /* ═══ TOAST ═══ */
 .toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(70px);background:linear-gradient(135deg,rgba(212,160,64,.96),rgba(240,200,96,.96));color:var(--ink);padding:11px 26px;border-radius:40px;font-size:.81rem;font-weight:600;letter-spacing:.04em;z-index:9999;opacity:0;transition:all .42s cubic-bezier(.22,1,.36,1);backdrop-filter:blur(12px);box-shadow:0 8px 32px rgba(212,160,64,.45);white-space:nowrap;}
@@ -363,13 +326,12 @@ main{flex:1;padding:36px 16px 80px;display:flex;flex-direction:column;align-item
   :root{--pw:150px;--ph:230px;}
   .bkauthor{font-size:1.8rem;}
   .sh h2{font-size:2.1rem;}
-  header{padding:13px 16px;}
+  header{padding:12px 16px;}
   .hbadge{display:none;}
-  .book-wrap::after{width:240px;}
+  .modal{padding:26px 20px;}
+  .modal h3{font-size:1.5rem;}
 }
-@media(max-width:400px){
-  :root{--pw:130px;--ph:200px;}
-}
+@media(max-width:400px){:root{--pw:130px;--ph:200px;}}
 </style>
 </head>
 <body>
@@ -397,7 +359,6 @@ main{flex:1;padding:36px 16px 80px;display:flex;flex-direction:column;align-item
     <p>Upload your artwork · Add your name · Flip through your gallery</p>
     <div class="gdiv"></div>
   </div>
-
   <div class="fgroup">
     <div class="f">
       <label>Your Name</label>
@@ -408,7 +369,6 @@ main{flex:1;padding:36px 16px 80px;display:flex;flex-direction:column;align-item
       <input id="bookTitle" type="text" placeholder="e.g. My Sketchbook 2025" maxlength="60">
     </div>
   </div>
-
   <div class="uz" id="uploadZone">
     <span class="uzi">🎨</span>
     <h3>Drop Your Drawings Here</h3>
@@ -418,7 +378,6 @@ main{flex:1;padding:36px 16px 80px;display:flex;flex-direction:column;align-item
     <div class="prow" id="prow"></div>
     <div class="pcnt" id="pcnt"></div>
   </div>
-
   <button class="btng" id="createBtn" disabled onclick="createBook()">✨ &nbsp;Create My E-Book</button>
 </div>
 
@@ -431,10 +390,9 @@ main{flex:1;padding:36px 16px 80px;display:flex;flex-direction:column;align-item
     <div class="bkline"></div>
   </div>
 
+  <!-- THE BOOK -->
   <div class="book-wrap">
     <div class="book" id="theBook">
-
-      <!-- LEFT page -->
       <div class="pl" id="pl">
         <div class="pcorner l">My E-Book</div>
         <div class="pblank" id="lblank">✦</div>
@@ -442,16 +400,11 @@ main{flex:1;padding:36px 16px 80px;display:flex;flex-direction:column;align-item
         <div class="prule2"></div><div class="prule"></div>
         <div class="pnum l" id="lnum"></div>
       </div>
-
-      <!-- SPINE -->
       <div class="spine">
         <div class="sdot"></div><div class="sdot"></div><div class="sdot"></div>
         <div class="sdot"></div><div class="sdot"></div>
       </div>
-
-      <!-- RIGHT page wrapper (rotates) -->
       <div class="prw" id="prw">
-        <!-- Front face -->
         <div class="pfront" id="pfront">
           <div class="pshine"></div>
           <div class="pcorner r" id="rcorner">Drawing</div>
@@ -460,7 +413,6 @@ main{flex:1;padding:36px 16px 80px;display:flex;flex-direction:column;align-item
           <div class="prule2"></div><div class="prule"></div>
           <div class="pnum r" id="fnum"></div>
         </div>
-        <!-- Back face (visible mid-flip) -->
         <div class="pback" id="pback">
           <div class="pcorner r">Drawing</div>
           <img class="pimg" id="bimg" src="" alt="">
@@ -468,7 +420,6 @@ main{flex:1;padding:36px 16px 80px;display:flex;flex-direction:column;align-item
           <div class="pnum r" id="bnum"></div>
         </div>
       </div>
-
     </div>
     <div class="pgbadge" id="pgbadge"></div>
   </div>
@@ -481,9 +432,25 @@ main{flex:1;padding:36px 16px 80px;display:flex;flex-direction:column;align-item
   </div>
   <div class="khint"><span class="kbd">←</span> Arrow keys or swipe <span class="kbd">→</span></div>
 
+  <!-- PAGE ACTION BAR -->
+  <div class="page-actions">
+    <button class="pabtn" onclick="downloadCurrentPage()" title="Download this drawing">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Download This Page
+    </button>
+    <button class="pabtn zip-btn" onclick="downloadAllPages()" title="Download all drawings as ZIP">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Download All (ZIP)
+    </button>
+    <button class="pabtn share-btn" onclick="openShareModal()" title="Share your collection">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+      Share Collection
+    </button>
+  </div>
+
   <!-- THUMBS -->
   <div class="tw">
-    <div class="tlabel">All Pages</div>
+    <div class="tlabel">All Pages — hover to download individually</div>
     <div class="trow" id="trow"></div>
   </div>
 
@@ -496,12 +463,64 @@ main{flex:1;padding:36px 16px 80px;display:flex;flex-direction:column;align-item
 </div><!-- /bookView -->
 </main>
 </div>
+
+<!-- SHARE MODAL -->
+<div class="modal-overlay" id="shareModal">
+  <div class="modal">
+    <div class="modal-close" onclick="closeShareModal()">✕</div>
+    <h3>Share Your Collection</h3>
+    <p>Choose how you'd like to share your drawings with others.</p>
+    <div class="modal-divider"></div>
+    <div class="share-options">
+
+      <div class="share-opt" onclick="exportAsHTML()">
+        <div class="share-icon dl-html">🌐</div>
+        <div class="share-opt-text">
+          <h4>Export as Shareable E-Book</h4>
+          <p>Downloads a self-contained HTML file. Anyone can open it in a browser — no internet needed.</p>
+        </div>
+        <span class="share-opt-arrow">›</span>
+      </div>
+
+      <div class="share-opt" onclick="downloadAllPages()">
+        <div class="share-icon dl-all">📦</div>
+        <div class="share-opt-text">
+          <h4>Download All as ZIP</h4>
+          <p>Get all your drawings as individual image files in one ZIP archive.</p>
+        </div>
+        <span class="share-opt-arrow">›</span>
+      </div>
+
+      <div class="share-opt" onclick="copyShareText()">
+        <div class="share-icon copy-link">📋</div>
+        <div class="share-opt-text">
+          <h4>Copy Collection Info</h4>
+          <p>Copy your name and title to share via WhatsApp, email, or social media.</p>
+        </div>
+        <span class="share-opt-arrow">›</span>
+      </div>
+
+      <div class="share-opt" onclick="downloadCurrentPage()">
+        <div class="share-icon dl-img">🖼️</div>
+        <div class="share-opt-text">
+          <h4>Download Current Page</h4>
+          <p>Save the drawing you are viewing right now as a JPEG image.</p>
+        </div>
+        <span class="share-opt-arrow">›</span>
+      </div>
+
+    </div>
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-bar-outer"><div class="progress-bar-inner" id="progressBar"></div></div>
+      <div class="progress-label" id="progressLabel">Preparing...</div>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
-/* ════════════════════════════
-   PARTICLES
-════════════════════════════ */
+/* ══ PARTICLES ══ */
 (function(){
   const c=document.getElementById('pc'),ctx=c.getContext('2d');
   let W,H;
@@ -511,8 +530,7 @@ main{flex:1;padding:36px 16px 80px;display:flex;flex-direction:column;align-item
     x:Math.random()*innerWidth,y:Math.random()*innerHeight,
     r:Math.random()*1.4+.3,
     vx:(Math.random()-.5)*.22,vy:(Math.random()-.5)*.22,
-    o:Math.random()*.45+.04,
-    g:Math.random()>.45
+    o:Math.random()*.45+.04,g:Math.random()>.45
   }));
   (function loop(){
     ctx.clearRect(0,0,W,H);
@@ -528,28 +546,15 @@ main{flex:1;padding:36px 16px 80px;display:flex;flex-direction:column;align-item
   })();
 })();
 
-/* ════════════════════════════
-   PER-USER ISOLATED STORAGE
-   Each browser tab/user gets a unique ID stored in localStorage.
-   All data keyed to that ID — invisible to other users.
-════════════════════════════ */
-const UID=(()=>{
-  let k=localStorage.getItem('_ebk_uid');
-  if(!k){k='u_'+Date.now()+'_'+Math.random().toString(36).slice(2,10);localStorage.setItem('_ebk_uid',k);}
-  return k;
-})();
-const SK='_ebk_data_'+UID; // unique storage key per user
+/* ══ PER-USER STORAGE ══ */
+const UID=(()=>{let k=localStorage.getItem('_ebk_uid');if(!k){k='u_'+Date.now()+'_'+Math.random().toString(36).slice(2,10);localStorage.setItem('_ebk_uid',k);}return k;})();
+const SK='_ebk_data_'+UID;
 
-/* ════════════════════════════
-   STATE
-════════════════════════════ */
+/* ══ STATE ══ */
 let images=[],current=0,flipping=false;
 let authorName='',bookTitle='';
 
-/* ════════════════════════════
-   COMPRESS images before storing
-   (JPEG at 82% quality, max 800px wide)
-════════════════════════════ */
+/* ══ COMPRESS ══ */
 function compress(dataUrl,maxW=800,q=.82){
   return new Promise(res=>{
     const img=new Image();
@@ -564,17 +569,14 @@ function compress(dataUrl,maxW=800,q=.82){
   });
 }
 
-/* ════════════════════════════
-   SAVE / LOAD
-════════════════════════════ */
+/* ══ SAVE / LOAD ══ */
 function save(){
   try{localStorage.setItem(SK,JSON.stringify({images,current,authorName,bookTitle}));}
   catch(e){showToast('⚠ Storage full — try fewer images');}
 }
 function load(){
   try{
-    const r=localStorage.getItem(SK);
-    if(!r)return false;
+    const r=localStorage.getItem(SK);if(!r)return false;
     const d=JSON.parse(r);
     if(!d.images||!d.images.length)return false;
     ({images,current,authorName,bookTitle}=d);
@@ -583,16 +585,9 @@ function load(){
   }catch(e){return false;}
 }
 
-/* ════════════════════════════
-   INIT — restore on refresh
-════════════════════════════ */
-window.addEventListener('DOMContentLoaded',()=>{
-  if(load()) showBook();
-});
+window.addEventListener('DOMContentLoaded',()=>{if(load())showBook();});
 
-/* ════════════════════════════
-   UPLOAD SETUP
-════════════════════════════ */
+/* ══ UPLOAD ══ */
 let pending=[];
 const uz=document.getElementById('uploadZone');
 const fi=document.getElementById('fi');
@@ -617,8 +612,7 @@ async function handleNew(files){
     const b=await readFile(imgs[i]);
     const c=await compress(b);
     pending[i]=c;
-    const t=document.createElement('img');
-    t.src=c;t.className='ptm';t.style.animationDelay=(i*.05)+'s';
+    const t=document.createElement('img');t.src=c;t.className='ptm';t.style.animationDelay=(i*.05)+'s';
     prow.appendChild(t);
     pcnt.textContent=`${i+1} of ${imgs.length} ready`;
   }
@@ -636,9 +630,7 @@ async function handleAdd(files){
   showToast(`✨ ${imgs.length} page${imgs.length!==1?'s':''} added!`);
 }
 
-/* ════════════════════════════
-   CREATE
-════════════════════════════ */
+/* ══ CREATE ══ */
 function createBook(){
   if(!pending.length)return;
   images=pending;current=0;
@@ -647,40 +639,27 @@ function createBook(){
   save();showBook();showToast('🎉 Your E-Book is ready!');
 }
 
-/* ════════════════════════════
-   SHOW BOOK
-════════════════════════════ */
+/* ══ SHOW BOOK ══ */
 function showBook(){
   document.getElementById('setupPanel').style.display='none';
   document.getElementById('bookView').style.display='block';
   document.getElementById('dname').textContent=authorName||'My E-Book';
   document.getElementById('dtitle').textContent=bookTitle||'Drawing Collection';
   document.getElementById('rcorner').textContent=bookTitle||'Drawing';
-  rebuildThumbs();
-  renderPage(current);
+  rebuildThumbs();renderPage(current);
 }
 
-/* ════════════════════════════
-   RENDER PAGE (no animation)
-════════════════════════════ */
+/* ══ RENDER ══ */
 function renderPage(idx){
   current=idx;
-
-  // Front (right page) = current
   document.getElementById('fimg').src=images[idx];
   document.getElementById('fnum').textContent=idx+1;
-
-  // Left page = previous
   const li=document.getElementById('limg'),lb=document.getElementById('lblank');
   if(idx>0){li.src=images[idx-1];li.style.display='block';lb.style.display='none';document.getElementById('lnum').textContent=idx;}
   else{li.style.display='none';lb.style.display='block';document.getElementById('lnum').textContent='';}
-
-  // Back face = next (preloaded for flip reveal)
   const bi=document.getElementById('bimg');
   if(idx+1<images.length){bi.src=images[idx+1];document.getElementById('bnum').textContent=idx+2;}
   else{bi.src='';document.getElementById('bnum').textContent='';}
-
-  // UI
   document.getElementById('pgctr').textContent=`${idx+1} / ${images.length}`;
   document.getElementById('pgbadge').textContent=`Page ${idx+1} of ${images.length}`;
   document.getElementById('prevBtn').disabled=idx===0;
@@ -691,69 +670,39 @@ function renderPage(idx){
   save();
 }
 
-/* ════════════════════════════
-   3D PAGE FLIP
-   Forward: right page lifts, rotates -180°Y, lands as next page
-   Backward: rotates +180°Y back
-════════════════════════════ */
+/* ══ FLIP ══ */
 function changePage(delta){
   if(flipping)return;
   const nxt=current+delta;
   if(nxt<0||nxt>=images.length)return;
   flipping=true;
-
   const wrap=document.getElementById('prw');
-
   if(delta>0){
-    // FORWARD FLIP
-    // Back face will show nxt+1 (peek of what comes after)
     const bi=document.getElementById('bimg');
     if(nxt+1<images.length){bi.src=images[nxt+1];document.getElementById('bnum').textContent=nxt+2;}
     else{bi.src='';document.getElementById('bnum').textContent='';}
-
-    wrap.classList.remove('flip-fwd','flip-bwd');
-    void wrap.offsetWidth;
-    wrap.classList.add('flip-fwd');
-
-    // At halfway (375ms of 750ms): swap all content
+    wrap.classList.remove('flip-fwd','flip-bwd');void wrap.offsetWidth;wrap.classList.add('flip-fwd');
     setTimeout(()=>{
-      // front becomes next page
-      document.getElementById('fimg').src=images[nxt];
-      document.getElementById('fnum').textContent=nxt+1;
-      // left becomes what was the front (current before nav)
+      document.getElementById('fimg').src=images[nxt];document.getElementById('fnum').textContent=nxt+1;
       const li=document.getElementById('limg'),lb=document.getElementById('lblank');
-      li.src=images[nxt-1]||'';li.style.display='block';lb.style.display='none';
-      document.getElementById('lnum').textContent=nxt;
+      li.src=images[nxt-1]||'';li.style.display='block';lb.style.display='none';document.getElementById('lnum').textContent=nxt;
     },360);
-
-  } else {
-    // BACKWARD FLIP
-    // Back face shows what was on left (current-1)
+  }else{
     const bi=document.getElementById('bimg');
     bi.src=images[current];document.getElementById('bnum').textContent=current+1;
-
-    wrap.classList.remove('flip-fwd','flip-bwd');
-    void wrap.offsetWidth;
-    wrap.classList.add('flip-bwd');
-
+    wrap.classList.remove('flip-fwd','flip-bwd');void wrap.offsetWidth;wrap.classList.add('flip-bwd');
     setTimeout(()=>{
-      document.getElementById('fimg').src=images[nxt];
-      document.getElementById('fnum').textContent=nxt+1;
+      document.getElementById('fimg').src=images[nxt];document.getElementById('fnum').textContent=nxt+1;
       const li=document.getElementById('limg'),lb=document.getElementById('lblank');
       if(nxt>0){li.src=images[nxt-1];li.style.display='block';lb.style.display='none';document.getElementById('lnum').textContent=nxt;}
       else{li.style.display='none';lb.style.display='block';document.getElementById('lnum').textContent='';}
     },360);
   }
-
-  // After full animation: finalize
   setTimeout(()=>{
-    wrap.classList.remove('flip-fwd','flip-bwd');
-    current=nxt;
-    // preload back face for next potential flip
+    wrap.classList.remove('flip-fwd','flip-bwd');current=nxt;
     const bi=document.getElementById('bimg');
     if(nxt+1<images.length){bi.src=images[nxt+1];document.getElementById('bnum').textContent=nxt+2;}
     else{bi.src='';document.getElementById('bnum').textContent='';}
-    // UI updates
     document.getElementById('pgctr').textContent=`${nxt+1} / ${images.length}`;
     document.getElementById('pgbadge').textContent=`Page ${nxt+1} of ${images.length}`;
     document.getElementById('prevBtn').disabled=nxt===0;
@@ -761,31 +710,28 @@ function changePage(delta){
     document.querySelectorAll('.ti').forEach((t,i)=>t.classList.toggle('active',i===nxt));
     const at=document.querySelectorAll('.ti')[nxt];
     if(at)at.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
-    save();
-    flipping=false;
+    save();flipping=false;
   },760);
 }
+function showPage(idx){renderPage(idx);}
 
-function showPage(idx,dir){
-  if(dir)changePage(idx-current);
-  else renderPage(idx);
-}
-
-/* ════════════════════════════
-   THUMBS
-════════════════════════════ */
+/* ══ THUMBS ══ */
 function rebuildThumbs(){
   const row=document.getElementById('trow');row.innerHTML='';
   images.forEach((src,i)=>{
     const item=document.createElement('div');
     item.className='ti'+(i===current?' active':'');
-    item.innerHTML=`<img src="${src}" alt="p${i+1}"><div class="dx" onclick="deletePage(${i},event)">✕</div><div class="tnum">${i+1}</div>`;
+    item.innerHTML=`
+      <img src="${src}" alt="p${i+1}">
+      <div class="dx" onclick="deletePage(${i},event)" title="Remove">✕</div>
+      <div class="tdl" onclick="downloadPage(${i},event)" title="Download">↓</div>
+      <div class="tnum">${i+1}</div>
+    `;
     item.querySelector('img').onclick=()=>{if(!flipping)renderPage(i);};
     row.appendChild(item);
   });
   const add=document.createElement('div');
-  add.className='tadd';
-  add.innerHTML='<span>+</span><small>Add</small>';
+  add.className='tadd';add.innerHTML='<span>+</span><small>Add</small>';
   add.onclick=()=>document.getElementById('ami').click();
   row.appendChild(add);
 }
@@ -798,14 +744,212 @@ function deletePage(idx,e){
   save();rebuildThumbs();renderPage(current);showToast('Page removed');
 }
 
-/* ════════════════════════════
-   CLEAR
-════════════════════════════ */
+/* ══════════════════════════════════════════
+   DOWNLOAD CURRENT PAGE
+══════════════════════════════════════════ */
+function downloadCurrentPage(){
+  downloadPage(current,null);
+  closeShareModal();
+}
+
+function downloadPage(idx,e){
+  if(e)e.stopPropagation();
+  const src=images[idx];
+  if(!src)return;
+  const name=`${(authorName||'drawing').replace(/\s+/g,'_')}_page_${idx+1}.jpg`;
+  const a=document.createElement('a');a.href=src;a.download=name;a.click();
+  showToast(`📥 Downloaded page ${idx+1}`);
+}
+
+/* ══════════════════════════════════════════
+   DOWNLOAD ALL AS ZIP
+   Uses JSZip loaded from CDN
+══════════════════════════════════════════ */
+async function downloadAllPages(){
+  closeShareModal();
+  if(!images.length)return;
+  showToast('📦 Building ZIP…');
+
+  // Load JSZip dynamically
+  if(!window.JSZip){
+    await new Promise((res,rej)=>{
+      const s=document.createElement('script');
+      s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
+      s.onload=res;s.onerror=rej;
+      document.head.appendChild(s);
+    });
+  }
+
+  const zip=new JSZip();
+  const safeName=(authorName||'drawing').replace(/[^a-z0-9]/gi,'_');
+  const folder=zip.folder(safeName+'_ebook');
+
+  // Show progress in modal if open, or toast
+  const pw=document.getElementById('progressWrap');
+  const pb=document.getElementById('progressBar');
+  const pl=document.getElementById('progressLabel');
+
+  images.forEach((src,i)=>{
+    // strip data:image/...;base64, prefix
+    const b64=src.split(',')[1];
+    const ext=src.startsWith('data:image/png')?'png':'jpg';
+    folder.file(`page_${String(i+1).padStart(2,'0')}.${ext}`,b64,{base64:true});
+  });
+
+  if(pw){pw.classList.add('show');pb.style.width='60%';pl.textContent='Compressing images…';}
+
+  const blob=await zip.generateAsync({type:'blob'},meta=>{
+    if(pb)pb.style.width=meta.percent.toFixed(0)+'%';
+    if(pl)pl.textContent=`Compressing… ${meta.percent.toFixed(0)}%`;
+  });
+
+  if(pw){pb.style.width='100%';pl.textContent='Done!';setTimeout(()=>{pw.classList.remove('show');pb.style.width='0%';},1200);}
+
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download=`${safeName}_ebook_${images.length}pages.zip`;
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),3000);
+  showToast(`✅ Downloaded ${images.length} drawings as ZIP!`);
+}
+
+/* ══════════════════════════════════════════
+   EXPORT AS SELF-CONTAINED HTML E-BOOK
+   Generates a standalone HTML file with all
+   images embedded as base64 — anyone can
+   open it in a browser with no internet needed.
+══════════════════════════════════════════ */
+function exportAsHTML(){
+  closeShareModal();
+  if(!images.length)return;
+  showToast('🌐 Building shareable e-book…');
+
+  const imgTags=images.map((src,i)=>`<img src="${src}" class="gi" alt="Drawing ${i+1}" onclick="go(${i})">`).join('\n');
+  const imgs64=JSON.stringify(images);
+  const an=authorName||'My E-Book';
+  const bt=bookTitle||'Drawing Collection';
+
+  const html=`<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${an} — ${bt}</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,300;1,400&family=Outfit:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#070503;color:#fdf0dc;font-family:'Outfit',sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 80% 60% at 20% 10%,#1c0e0450,transparent 60%),radial-gradient(ellipse 60% 80% at 80% 80%,#10060844,transparent 65%);}
+.wrap{position:relative;z-index:1;width:100%;max-width:760px;padding:40px 16px 80px;display:flex;flex-direction:column;align-items:center;}
+h1{font-family:'Cormorant Garamond',serif;font-size:2.6rem;font-style:italic;font-weight:300;background:linear-gradient(135deg,#fdf0dc,#f0c860);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;text-align:center;margin-bottom:4px;}
+.sub{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(212,160,64,.75);text-align:center;margin-bottom:8px;}
+.line{width:90px;height:1px;background:linear-gradient(to right,transparent,#d4a040,transparent);margin:0 auto 32px;}
+/* viewer */
+.viewer{width:100%;max-width:520px;background:linear-gradient(108deg,#fdf0dc,#faf4e6);border-radius:16px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.7);position:relative;margin-bottom:24px;}
+.viewer img.main{width:100%;max-height:480px;object-fit:contain;border-radius:8px;display:block;box-shadow:0 2px 14px rgba(0,0,0,.12);background:#fff;}
+.pgn{text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;color:rgba(20,16,10,.35);font-size:.8rem;margin-top:10px;}
+/* nav */
+.nav{display:flex;align-items:center;gap:14px;margin-bottom:24px;}
+.nb{width:50px;height:50px;background:rgba(253,240,220,.06);border:1px solid rgba(212,160,64,.22);border-radius:50%;color:#f0c860;font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.nb:hover:not(:disabled){background:rgba(212,160,64,.15);border-color:#d4a040;transform:scale(1.1);}
+.nb:disabled{opacity:.2;cursor:not-allowed;}
+.ctr{font-family:'Cormorant Garamond',serif;font-style:italic;color:#f0c860;min-width:80px;text-align:center;}
+/* dl btn */
+.dlbtn{display:flex;align-items:center;gap:8px;padding:10px 22px;border-radius:30px;border:1px solid rgba(212,160,64,.3);background:rgba(212,160,64,.09);color:#f0c860;cursor:pointer;font-family:'Outfit',sans-serif;font-size:.8rem;margin-bottom:24px;transition:all .22s;}
+.dlbtn:hover{background:rgba(212,160,64,.18);border-color:#d4a040;}
+/* grid */
+.grid-label{font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(212,160,64,.45);text-align:center;margin-bottom:12px;}
+.grid{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;}
+.gi{width:72px;height:72px;object-fit:cover;border-radius:9px;border:2px solid rgba(212,160,64,.15);cursor:pointer;transition:all .2s;}
+.gi:hover,.gi.active{border-color:#d4a040;box-shadow:0 0 0 2px rgba(212,160,64,.2),0 4px 14px rgba(212,160,64,.25);transform:translateY(-3px);}
+.footer{margin-top:32px;font-size:.7rem;color:rgba(253,240,220,.2);text-align:center;letter-spacing:.05em;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>${an}</h1>
+  <div class="sub">${bt}</div>
+  <div class="line"></div>
+
+  <div class="viewer">
+    <img class="main" id="main" src="" alt="Drawing">
+    <div class="pgn" id="pgn"></div>
+  </div>
+
+  <div class="nav">
+    <button class="nb" id="pb" onclick="go(cur-1)">&#8592;</button>
+    <span class="ctr" id="ctr"></span>
+    <button class="nb" id="nb" onclick="go(cur+1)">&#8594;</button>
+  </div>
+
+  <button class="dlbtn" onclick="dlCur()">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    Download This Drawing
+  </button>
+
+  <div class="grid-label">All ${images.length} Drawings</div>
+  <div class="grid">${imgTags}</div>
+  <div class="footer">Shared with My Drawing E-Book &nbsp;·&nbsp; ${an} &nbsp;·&nbsp; ${images.length} drawings</div>
+</div>
+<script>
+const imgs=${imgs64};
+let cur=0;
+function go(i){
+  if(i<0||i>=imgs.length)return;
+  cur=i;
+  document.getElementById('main').src=imgs[i];
+  document.getElementById('pgn').textContent='Drawing '+(i+1)+' of '+imgs.length;
+  document.getElementById('ctr').textContent=(i+1)+' / '+imgs.length;
+  document.getElementById('pb').disabled=i===0;
+  document.getElementById('nb').disabled=i===imgs.length-1;
+  document.querySelectorAll('.gi').forEach((g,j)=>g.classList.toggle('active',j===i));
+}
+function dlCur(){
+  const a=document.createElement('a');
+  a.href=imgs[cur];a.download='${(an).replace(/\s+/g,'_')}_drawing_'+(cur+1)+'.jpg';a.click();
+}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(cur-1);if(e.key==='ArrowRight')go(cur+1);});
+go(0);
+<\/script>
+</body>
+</html>`;
+
+  const blob=new Blob([html],{type:'text/html'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  const safeName=(an).replace(/[^a-z0-9]/gi,'_');
+  a.href=url;a.download=`${safeName}_ebook.html`;a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),3000);
+  showToast('✅ Shareable e-book downloaded!');
+}
+
+/* ══ COPY SHARE TEXT ══ */
+function copyShareText(){
+  const text=`✏️ ${authorName||'My E-Book'}\n📚 ${bookTitle||'Drawing Collection'}\n🎨 ${images.length} drawing${images.length!==1?'s':''}\n\n— Created with My Drawing E-Book`;
+  navigator.clipboard.writeText(text).then(()=>{
+    closeShareModal();showToast('📋 Copied to clipboard!');
+  }).catch(()=>{
+    // fallback
+    const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);
+    closeShareModal();showToast('📋 Copied to clipboard!');
+  });
+}
+
+/* ══ SHARE MODAL ══ */
+function openShareModal(){document.getElementById('shareModal').classList.add('open');}
+function closeShareModal(){
+  document.getElementById('shareModal').classList.remove('open');
+  const pw=document.getElementById('progressWrap');
+  if(pw){pw.classList.remove('show');document.getElementById('progressBar').style.width='0%';}
+}
+document.getElementById('shareModal').addEventListener('click',e=>{if(e.target===e.currentTarget)closeShareModal();});
+
+/* ══ CLEAR ══ */
 function clearAll(){
   if(images.length>0&&!confirm('Start over? This will delete your e-book.'))return;
   images=[];current=0;authorName='';bookTitle='';
-  localStorage.removeItem(SK);
-  pending=[];
+  localStorage.removeItem(SK);pending=[];
   document.getElementById('prow').innerHTML='';
   document.getElementById('pcnt').textContent='';
   document.getElementById('authorName').value='';
@@ -815,11 +959,10 @@ function clearAll(){
   document.getElementById('setupPanel').style.display='block';
 }
 
-/* ════════════════════════════
-   KEYBOARD & SWIPE
-════════════════════════════ */
+/* ══ KEYBOARD & SWIPE ══ */
 document.addEventListener('keydown',e=>{
   if(document.getElementById('bookView').style.display==='none')return;
+  if(e.key==='Escape')closeShareModal();
   if(e.key==='ArrowLeft')changePage(-1);
   if(e.key==='ArrowRight')changePage(1);
 });
@@ -831,9 +974,7 @@ document.addEventListener('touchend',e=>{
   if(Math.abs(dx)>55)changePage(dx<0?1:-1);
 },{passive:true});
 
-/* ════════════════════════════
-   TOAST
-════════════════════════════ */
+/* ══ TOAST ══ */
 let tt;
 function showToast(msg){
   const t=document.getElementById('toast');
